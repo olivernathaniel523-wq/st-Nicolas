@@ -1,0 +1,107 @@
+{
+  "entities": {
+    "medicines": {
+      "name": "Medicines",
+      "description": "Pharmacy medicine inventory with batch, expiry, pricing, and stock levels.",
+      "fields": {
+        "id": { "type": "string", "description": "Unique medicine ID" },
+        "name": { "type": "string", "description": "Medicine trade name", "maxLength": 100 },
+        "category": { "type": "string", "description": "Category (Prescription, OTC, Vitamins, First Aid, Medical Equipment)" },
+        "batchNumber": { "type": "string", "description": "Manufacturer batch number" },
+        "expiryDate": { "type": "string", "description": "Expiration date YYYY-MM-DD" },
+        "buyPrice": { "type": "number", "description": "Cost price" },
+        "sellPrice": { "type": "number", "description": "Retail selling price" },
+        "stock": { "type": "number", "description": "Current inventory count" },
+        "minStock": { "type": "number", "description": "Low stock alert threshold" },
+        "supplier": { "type": "string", "description": "Supplier name" },
+        "description": { "type": "string", "description": "Usage & dosage notes" },
+        "createdAt": { "type": "string", "description": "Creation timestamp" }
+      }
+    },
+    "transactions": {
+      "name": "Transactions",
+      "description": "POS sales transactions records.",
+      "fields": {
+        "id": { "type": "string", "description": "Transaction ID" },
+        "cashierId": { "type": "string", "description": "User ID of cashier" },
+        "cashierName": { "type": "string", "description": "Name of cashier" },
+        "items": { "type": "array", "description": "Purchased items list" },
+        "subtotal": { "type": "number", "description": "Subtotal amount" },
+        "discount": { "type": "number", "description": "Discount applied" },
+        "tax": { "type": "number", "description": "Tax amount" },
+        "total": { "type": "number", "description": "Total final amount" },
+        "paymentMethod": { "type": "string", "description": "Cash, Card, HMO, Mobile Money" },
+        "customerName": { "type": "string", "description": "Customer name" },
+        "createdAt": { "type": "string", "description": "Transaction timestamp" }
+      }
+    },
+    "customers": {
+      "name": "Customers",
+      "description": "Pharmacy customer database and loyalty profiles.",
+      "fields": {
+        "id": { "type": "string", "description": "Customer ID" },
+        "name": { "type": "string", "description": "Customer full name" },
+        "phone": { "type": "string", "description": "Phone number" },
+        "email": { "type": "string", "description": "Email address" },
+        "address": { "type": "string", "description": "Residential address" },
+        "loyaltyPoints": { "type": "number", "description": "Loyalty reward points" },
+        "createdAt": { "type": "string", "description": "Registration date" }
+      }
+    },
+    "prescriptions": {
+      "name": "Prescriptions",
+      "description": "Doctor prescriptions submitted for dispensing.",
+      "fields": {
+        "id": { "type": "string", "description": "Prescription ID" },
+        "patientName": { "type": "string", "description": "Patient name" },
+        "doctorName": { "type": "string", "description": "Doctor name" },
+        "diagnosis": { "type": "string", "description": "Medical diagnosis / notes" },
+        "medicines": { "type": "array", "description": "Prescribed medicines list" },
+        "status": { "type": "string", "description": "pending, dispensed, rejected" },
+        "issuedDate": { "type": "string", "description": "Date issued" },
+        "dispensedBy": { "type": "string", "description": "Pharmacist name" },
+        "createdAt": { "type": "string", "description": "Timestamp" }
+      }
+    },
+    "users": {
+      "name": "Users",
+      "description": "System staff users and roles.",
+      "fields": {
+        "id": { "type": "string", "description": "User UID" },
+        "email": { "type": "string", "description": "Email address" },
+        "name": { "type": "string", "description": "Full name" },
+        "role": { "type": "string", "description": "admin, pharmacist, cashier" },
+        "createdAt": { "type": "string", "description": "Creation timestamp" }
+      }
+    }
+  },
+  "firestore": {
+    "paths": {
+      "medicines/{medicineId}": {
+        "schema": "medicines",
+        "read": "request.auth != null",
+        "write": "request.auth != null"
+      },
+      "transactions/{transactionId}": {
+        "schema": "transactions",
+        "read": "request.auth != null",
+        "write": "request.auth != null"
+      },
+      "customers/{customerId}": {
+        "schema": "customers",
+        "read": "request.auth != null",
+        "write": "request.auth != null"
+      },
+      "prescriptions/{prescriptionId}": {
+        "schema": "prescriptions",
+        "read": "request.auth != null",
+        "write": "request.auth != null"
+      },
+      "users/{userId}": {
+        "schema": "users",
+        "read": "request.auth != null",
+        "write": "request.auth != null"
+      }
+    }
+  }
+}

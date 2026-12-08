@@ -1,0 +1,6 @@
+{
+  "name": "St Nicolas Pharmacy POS & Management",
+  "description": "Professional Point of Sale and Management System for St Nicolas Pharmacy featuring inventory tracking, expiry alerts, prescriptions, POS checkout, sales analytics, and admin controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
